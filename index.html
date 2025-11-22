@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centro de Autoacceso Virtual (CAAV)</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #f7f2ff; text-align: center; }
+        header { background: linear-gradient(90deg, #7b2ff7, #f107a3); color: white; padding: 25px; }
+        nav { background-color: #5a189a; padding: 12px; }
+        nav a { color: #f8e9ff; margin: 0 15px; text-decoration: none; font-weight: bold; }
+        nav a:hover { color: #ffb3f1; }
+        section { padding: 20px; max-width: 900px; margin: auto; }
+        h2 { color: #5a189a; }
+
+        /* Tarjetas más pequeñas y elegantes */
+        .tabla-niveles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 20px; }
+        .nivel { background-color: white; padding: 15px; border-radius: 15px; box-shadow: 0px 4px 12px rgba(0,0,0,0.15); transition: transform .2s; cursor: pointer; }
+        .nivel:hover { transform: scale(1.05); }
+
+        .nivel h3 { margin-bottom: 10px; color: #7b2ff7; font-size: 20px; }
+
+        /* Contenedores ocultos para desplegar */
+        .opciones { display: none; margin-top: 10px; animation: fadeIn .4s ease; }
+
+        @keyframes fadeIn { from {opacity: 0;} to {opacity:1;} }
+
+        ul { list-style: none; padding: 0; }
+        li a { text-decoration: none; color: #7b2ff7; font-weight: bold; }
+        li a:hover { color: #f107a3; }
+
+        .contacto-container form { text-align: left; }
+        input, textarea { width: 100%; padding: 10px; border-radius: 5px; border: 1px solid #b892ff; }
+        button { background-color: #7b2ff7; color: white; padding: 10px 20px; border: none; border-radius: 8px; cursor: pointer; margin-top: 10px; }
+        button:hover { background-color: #f107a3; }
+
+        footer { margin-top: 40px; background-color: #fff; padding: 20px; border-radius: 10px; box-shadow: 0px 2px 8px rgba(0,0,0,0.2); width: 70%; margin-left: auto; margin-right: auto; }
+
+        /* Iconos */
+        .icon { font-size: 20px; margin-right: 8px; color: #7b2ff7; }
+
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Centro de Auto Acceso Virtual</h1>
+        <p>Practica inglés según tu nivel: Reading, Listening, Speaking y Writing</p>
+    </header>
+
+    <section id="quienes">
+        <h2>¿Quiénes somos?</h2>
+        <p>Somos un centro dedicado a brindar recursos accesibles y prácticos para el aprendizaje del idioma inglés. Nuestro objetivo es ofrecer actividades guiadas para cada nivel, facilitando el estudio autónomo desde cualquier lugar.</p>
+
+        <h2>¿Cuál es nuestro objetivo?</h2>
+        <p>Nuestro objetivo es apoyar a estudiantes de todos los niveles mediante materiales de práctica organizados, confiables y alineados al Marco Común Europeo, ayudándolos a mejorar sus habilidades lingüísticas de manera constante.</p>
+    </section>
+
+    <nav>
+        <a href="#recursos">Recursos</a>
+        <a href="#niveles">Práctica por Niveles</a>
+        <a href="#contacto">Contacto</a>
+    </nav>
+
+    <section id="recursos">
+        <h2>Recursos</h2>
+        <ul>
+            <li><a href="https://learnenglish.britishcouncil.org/skills/reading?utm_source=chatgpt.com">Lecturas recomendadas</a></li>
+            <li><a href="https://learnenglish.britishcouncil.org/skills/listening?utm_source=chatgpt.com">Práctica de listening</a></li>
+            <li><a href="https://learnenglishteens.britishcouncil.org/skills/speaking?utm_source=chatgpt.com">Actividades de speaking</a></li>
+            <li><a href="https://learnenglish.britishcouncil.org/skills/writing?utm_source=chatgpt.com">Ejercicios de writing</a></li>
+            <li><a href="https://learnenglish.britishcouncil.org/grammar?utm_source=chatgpt.com">Recursos de gramática</a></li>
+        </ul>
+    </section>
+
+    <section id="niveles">
+        <h2>Práctica por Niveles de Inglés</h2>
+        <div class="tabla-niveles">
+
+            <div class="nivel" onclick="toggleNivel('a1')"><h3>A1</h3>
+                <div id="a1" class="opciones">
+                    <ul>
+                        <li><a href="https://learnenglishkids.britishcouncil.org"><span class='icon'>🎧</span>Listening</a></li>
+                        <li><a href="https://learnenglish.britishcouncil.org/skills/reading/a1-reading"><span class='icon'>📖</span>Reading</a></li>
+                        <li><a href="https://quizlet.com"><span class='icon'>🧠</span>Vocabulary</a></li>
+                        <li><a href="https://learnenglish.britishcouncil.org/grammar"><span class='icon'>📘</span>Grammar</a></li>
+                        <li><a href="https://speechling.com"><span class='icon'>🎤</span>Speaking</a></li>
+                        <li><a href="https://www.eslwriting.org"><span class='icon'>✍️</span>Writing</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="nivel" onclick="toggleNivel('a2')"><h3>A2</h3>
+                <div id="a2" class="opciones">
+                    <ul>
+                        <li><a href=" https://www.esl-lab.com">🎧 Listening</a></li>
+                        <li><a href="https://learnenglish.britishcouncil.org/skills/reading/a2-reading">📖 Reading</a></li>
+                        <li><a href="https://quizlet.com">🧠 Vocabulary</a></li>
+                        <li><a href="https://www.perfect-english-grammar.com">📘 Grammar</a></li>
+                        <li><a href="https://speechling.com">🎤 Speaking</a></li>
+                        <li><a href="https://learnenglish.britishcouncil.org/skills/writing/a2-writing">✍️ Writing</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="nivel" onclick="toggleNivel('b1')"><h3>B1</h3>
+                <div id="b1" class="opciones">
+                    <ul>
+                        <li><a href="https://www.esl-lab.com
+">🎧 Listening</a></li>
+                        <li><a href="https://learnenglish.britishcouncil.org/skills/reading/b1-reading">📖 Reading</a></li>
+                        <li><a href="https://www.englishclub.com">🧠 Vocabulary</a></li>
+                        <li><a href="https://www.perfect-english-grammar.com">📘 Grammar</a></li>
+                        <li><a href="https://speechling.com">🎤 Speaking</a></li>
+                        <li><a href="https://learnenglish.britishcouncil.org/skills/writing/b1-writing">✍️ Writing</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="nivel" onclick="toggleNivel('b2')"><h3>B2</h3>
+                <div id="b2" class="opciones">
+                    <ul>
+                        <li><a href=" https://www.esl-lab.com">🎧 Listening</a></li>
+                        <li><a href="https://learnenglish.britishcouncil.org/skills/reading/b2-reading">📖 Reading</a></li>
+                        <li><a href="https://www.englishclub.com/vocabulary">🧠 Vocabulary</a></li>
+                        <li><a href="https://learnenglish.britishcouncil.org/grammar/b1-b2-grammar">📘 Grammar</a></li>
+                        <li><a href="https://speechling.com">🎤 Speaking</a></li>
+                        <li><a href="https://learnenglish.britishcouncil.org/skills/writing/b2-writing">✍️ Writing</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="nivel" onclick="toggleNivel('c1')"><h3>C1</h3>
+                <div id="c1" class="opciones">
+                    <ul>
+                        <li><a href="https://www.ted.com/talks">🎧 Listening</a></li>
+                        <li><a href="https://learnenglish.britishcouncil.org/skills/reading/c1-reading">📖 Reading</a></li>
+                        <li><a href="https://englishprofile.org">🧠 Vocabulary</a></li>
+                        <li><a href="https://learnenglish.britishcouncil.org/grammar">📘 Grammar</a></li>
+                        <li><a href="https://speechling.com">🎤 Speaking</a></li>
+                        <li><a href="https://learnenglish.britishcouncil.org/skills/writing/c1-writing">✍️ Writing</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="nivel" onclick="toggleNivel('c2')"><h3>C2</h3>
+                <div id="c2" class="opciones">
+                    <ul>
+                        <li><a href="https://www.cambridgeenglish.org/exams-and-tests/proficiency/preparation/">🎧 Listening</a></li>
+                        <li><a href="https://www.cambridgeenglish.org/exams-and-tests/proficiency/preparation/">📖 Reading</a></li>
+                        <li><a href="https://www.clgranada.com/recursos-idiomas/c2-proficiency/grammar-and-vocabulary/?utm_source=chatgpt.com">🧠 Vocabulary</a></li>
+                        <li><a href="https://www.clgranada.com/recursos-idiomas/c2-proficiency/grammar-and-vocabulary/?utm_source=chatgpt.com">📘 Grammar</a></li>
+                        <li><a href="https://www.cambridgeenglish.org/exams-and-tests/proficiency/preparation/">🎤 Speaking</a></li>
+                        <li><a href="https://www.cambridgeenglish.org/exams-and-tests/proficiency/preparation/">✍️ Writing</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function toggleNivel(id) {
+            const elemento = document.getElementById(id);
+            elemento.style.display = (elemento.style.display === 'block') ? 'none' : 'block';
+        }
+    </script>
+
+    <section id="contacto" class="contacto-container">
+        <h2>Contacto</h2>
+        <form>
+            <label>Tu nombre:</label>
+            <input type="text" required>
+            <label>Tu correo:</label>
+            <input type="email" required>
+            <label>Mensaje:</label>
+            <textarea rows="5" required></textarea>
+            <button type="submit">Enviar</button>
+        </form>
+    </section>
+    <footer>
+        <p><strong>Autor:</strong></p> 
+<ul style="list-style:none;padding:0;margin:10px 0;">
+<li>Danna Castro Ramírez</li>
+<li>Andrea Arizaga Garay</li>
+<li>Kennia Yamileth Miranda Avila</li>
+</ul>
+<p><strong>Licenciatura:</strong> Lenguas</p>
+<p><strong>Materia:</strong> Nuevas tecnologías aplicadas a la docencia</p>
+<p><strong>Contacto:</strong> 5631291060</p>    
+</footer>
+</body>
+</html>
